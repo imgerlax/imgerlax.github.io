@@ -1,0 +1,156 @@
+/* =========================================================
+   Цвета — в одном месте. Один акцентный цвет, без градиентов.
+   ========================================================= */
+:root {
+  --paper: #f4f1ea;   /* фон, как бумага */
+  --ink: #1c1b19;     /* текст */
+  --muted: #6d6860;   /* второстепенный текст */
+  --rule: #d9d3c6;    /* тонкие линии */
+  --accent: #c2410c;  /* ссылки и метки */
+
+  --sans: "IBM Plex Sans", -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+
+/* Тёмная тема — если она включена в телефоне/компьютере */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #161512;
+    --ink: #ebe6dc;
+    --muted: #9c968a;
+    --rule: #2f2c27;
+    --accent: #f08a4b;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #161512;
+  --ink: #ebe6dc;
+  --muted: #9c968a;
+  --rule: #2f2c27;
+  --accent: #f08a4b;
+}
+
+/* ===== База ===== */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0 auto;
+  max-width: 720px;              /* одна колонка, как у текста */
+  padding: 0 16px;
+  font: 17px/1.65 var(--sans);
+  color: var(--ink);
+  background: var(--paper);
+}
+h1, h2, h3, p { margin: 0; }
+a { color: var(--accent); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* ===== Шапка ===== */
+.top {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline;
+  gap: 8px 24px;
+  padding: 28px 0 0;
+  font-family: var(--mono);
+  font-size: 15px;
+}
+.nick { color: var(--ink); text-decoration: none; font-weight: 500; }
+.nick::after { content: "_"; color: var(--accent); }
+.top__nav { display: flex; flex-wrap: wrap; gap: 4px 18px; }
+.top__nav a { color: var(--muted); text-decoration: none; }
+.top__nav a:hover { color: var(--accent); }
+
+/* ===== Первый экран ===== */
+.intro { padding: 72px 0 56px; }
+.intro h1 {
+  font-size: clamp(28px, 5.2vw, 40px);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  margin-bottom: 20px;
+}
+.intro > p + p { margin-top: 16px; }
+.meta { font-family: var(--mono); font-size: 14px; color: var(--muted); line-height: 1.8; }
+.cta { font-size: 18px; }
+.cta a { font-weight: 500; overflow-wrap: anywhere; }
+
+/* ===== Секции ===== */
+section { padding: 40px 0; }
+section + section { border-top: 1px solid var(--rule); }
+.label {
+  font-family: var(--mono);
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--muted);
+  margin-bottom: 20px;
+}
+.label::before { content: "// "; color: var(--accent); }
+h3 { font-size: 19px; font-weight: 600; line-height: 1.35; margin-bottom: 4px; }
+.note { margin-top: 20px; font-size: 15px; color: var(--muted); }
+
+/* Услуги: строка = название и описание слева, цена справа */
+.rows { list-style: none; margin: 0; padding: 0; }
+.row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 32px;
+  padding: 18px 0;
+  border-bottom: 1px dashed var(--rule);
+}
+.row:first-child { padding-top: 0; }
+.row__main p { color: var(--muted); }
+.row__price { font-family: var(--mono); font-size: 15px; white-space: nowrap; padding-top: 2px; }
+
+/* Второй, «лёгкий» список услуг — чуть мельче основного */
+.sublabel {
+  margin: 36px 0 14px;
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--muted);
+}
+.rows--small h3 { font-size: 17px; }
+.rows--small .row__main p { font-size: 15px; }
+
+/* Проекты */
+.projects { list-style: none; margin: 0; padding: 0; counter-reset: p; }
+.project { counter-increment: p; position: relative; padding: 0 0 28px; }
+.project__status { font-family: var(--mono); font-size: 13px; color: var(--accent); margin-bottom: 4px; }
+.project__status::before { content: counter(p, decimal-leading-zero) "  "; color: var(--muted); }
+.project > p:not(.project__status):not(.stack) { color: var(--muted); }
+.stack { margin-top: 8px; font-family: var(--mono); font-size: 13px; color: var(--muted); }
+
+/* Как работаем */
+.process { max-width: 62ch; }
+
+/* Вопросы (раскрывающиеся) */
+details { border-bottom: 1px dashed var(--rule); }
+details:first-of-type { border-top: 1px dashed var(--rule); }
+summary {
+  cursor: pointer;
+  list-style: none;
+  padding: 14px 0;
+  font-weight: 500;
+}
+summary::-webkit-details-marker { display: none; }
+summary::before { content: "+"; display: inline-block; width: 1.2em; font-family: var(--mono); color: var(--accent); }
+details[open] summary::before { content: "−"; }
+details p { padding: 0 0 16px 1.2em; color: var(--muted); max-width: 62ch; }
+
+/* Подвал */
+.bottom {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px;
+  padding: 28px 0 40px;
+  border-top: 1px solid var(--rule);
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* ===== Телефон ===== */
+@media (max-width: 560px) {
+  body { font-size: 16px; }
+  .intro { padding: 48px 0 40px; }
+  .row { grid-template-columns: 1fr; }
+  .row__price { padding-top: 6px; }
+}

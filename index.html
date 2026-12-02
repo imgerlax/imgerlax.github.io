@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>snogerlaxopy — Telegram-боты и онлайн-запись</title>
+  <meta name="description" content="Пишу Telegram-ботов и системы онлайн-записи для небольшого бизнеса. Python, aiogram, FastAPI. Казахстан, удалённо.">
+  <meta property="og:title" content="snogerlaxopy — Telegram-боты и онлайн-запись">
+  <meta property="og:description" content="Клиент сам выбирает время по ссылке, вам приходит сообщение в Telegram.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='%23f4f1ea'/><text x='8' y='46' font-family='monospace' font-size='40' fill='%23c2410c'>s_</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="nick" href="./">snogerlaxopy</a>
+    <nav class="top__nav" aria-label="Разделы">
+      <a href="#services">услуги</a>
+      <a href="#projects">проекты</a>
+      <a href="#faq">вопросы</a>
+      <a href="https://t.me/estv0prosinetotvetov">написать</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Первый экран: кто я и чем полезен -->
+    <section class="intro">
+      <h1>Пишу Telegram-ботов и системы онлайн-записи для небольшого бизнеса.</h1>
+      <p>
+        Если клиенты записываются к вам через переписку в WhatsApp или Direct,
+        а потом вы переносите всё в тетрадь — это можно автоматизировать.
+        Клиент сам выбирает время по ссылке, вам приходит сообщение в Telegram.
+      </p>
+      <p class="meta">Python · aiogram · FastAPI · PostgreSQL<br>Казахстан, работаю удалённо</p>
+      <p class="cta">
+        Написать в Telegram:
+        <a href="https://t.me/estv0prosinetotvetov">@estv0prosinetotvetov</a><br>
+        или на почту: <a href="mailto:gerlax33@gmail.com">gerlax33@gmail.com</a>
+      </p>    </section>
+
+    <!-- Услуги: обычный список с ценами, без карточек -->
+    <section id="services">
+      <h2 class="label">что могу сделать</h2>
+      <ul class="rows">
+        <li class="row">
+          <div class="row__main">
+            <h3>Онлайн-запись</h3>
+            <p>Страница, где клиент выбирает услугу, мастера и время. Вам — бот, где видны все записи, их можно подтвердить или отменить. Клиенту — напоминание за день.</p>
+          </div>
+          <p class="row__price">от 30 000 ₸</p>
+        </li>
+        <li class="row">
+          <div class="row__main">
+            <h3>Telegram-бот</h3>
+            <p>Каталог с ценами, приём заявок, ответы на частые вопросы, уведомления вам о новых заказах.</p>
+          </div>
+          <p class="row__price">от 25 000 ₸</p>
+        </li>
+        <li class="row">
+          <div class="row__main">
+            <h3>Бот-уведомления</h3>
+            <p>Следит за ценами, наличием или новыми заявками на сайтах и присылает в Telegram, когда что-то поменялось.</p>
+          </div>
+          <p class="row__price">от 15 000 ₸</p>
+        </li>
+      </ul>
+
+      <h3 class="sublabel">ещё делаю — быстро и недорого</h3>
+      <ul class="rows rows--small">
+        <li class="row">
+          <div class="row__main">
+            <h3>Карточки товаров и объявлений</h3>
+            <p>Главное фото и слайды с преимуществами — для Kaspi, Wildberries и Ozon, а также для объявлений на OLX, в Instagram и Telegram-каналах. В нужных размерах, с читаемым текстом.</p>
+          </div>
+          <p class="row__price">от 3 000 ₸ / шт</p>
+        </li>
+        <li class="row">
+          <div class="row__main">
+            <h3>Ролики для Reels и Stories</h3>
+            <p>Сценарий, анимированный ролик про товар, акцию или прайс, субтитры, перевод видео в вертикальный формат.</p>
+          </div>
+          <p class="row__price">от 5 000 ₸</p>
+        </li>
+      </ul>
+      <p class="note">Точную цену и срок скажу после разговора — зависит от задачи.</p>
+    </section>
+
+    <!-- Проекты -->
+    <section id="projects">
+      <h2 class="label">проекты</h2>
+      <ol class="projects">
+        <li class="project">
+          <p class="project__status">в работе</p>
+          <h3>Система онлайн-записи</h3>
+          <p>Клиент записывается на веб-странице без регистрации, владелец получает записи в Telegram-боте и управляет расписанием там же. Напоминания клиентам приходят автоматически.</p>
+          <p class="stack">Python, aiogram 3, FastAPI, PostgreSQL</p>
+        </li>
+        <li class="project">
+          <p class="project__status">в планах</p>
+          <h3>Проверка офферов на NFT-подарки</h3>
+          <p>Бот показывает рыночную цену подарка Telegram по модели и фону и предупреждает, если предложение подозрительное. Помогает продавать подарки по рыночной цене и не попадаться на поддельные офферы.</p>
+          <p class="stack">Python, aiogram 3, API маркетплейсов подарков</p>
+        </li>
+      </ol>
+      <p class="note">Код выкладываю на GitHub: <a href="https://github.com/imgerlax">github.com/imgerlax</a></p>
+    </section>
+
+    <!-- Как работаем -->
+    <section id="process">
+      <h2 class="label">как работаем</h2>
+      <p class="process">
+        Вы пишете, что нужно. Я задаю вопросы и присылаю короткое ТЗ: что входит, сколько стоит, к какому числу.
+        Дальше предоплата 50% на Kaspi — и я начинаю. По ходу показываю, что получается; два круга правок входят в цену.
+        Когда всё готово, вы оплачиваете остаток, а я передаю код и помогаю запустить.
+      </p>
+    </section>
+
+    <!-- Частые вопросы -->
+    <section id="faq">
+      <h2 class="label">вопросы</h2>
+      <details>
+        <summary>Почему недорого?</summary>
+        <p>Я учусь в IT-колледже и сейчас делаю первые проекты для портфолио. Поэтому цены ниже рынка, но за результат отвечаю сам — без посредников и менеджеров.</p>
+      </details>
+      <details>
+        <summary>Клиентам придётся ставить Telegram?</summary>
+        <p>Нет. Клиенты записываются по обычной ссылке — её можно поставить в шапку Instagram и в 2ГИС. Telegram нужен только вам, чтобы получать записи.</p>
+      </details>
+      <details>
+        <summary>Где будет работать бот?</summary>
+        <p>На арендованном сервере — обычно это 2–4 тысячи тенге в месяц, сервер оформляется на вас. Помогу выбрать и всё настроить.</p>
+      </details>
+      <details>
+        <summary>А если после сдачи что-то сломается?</summary>
+        <p>Первые две недели после сдачи исправляю ошибки бесплатно. Новые функции после этого — по договорённости.</p>
+      </details>
+    </section>
+  </main>
+
+  <footer class="bottom">
+    <p>snogerlaxopy · <a href="https://t.me/estv0prosinetotvetov">telegram</a> · <a href="mailto:gerlax33@gmail.com">почта</a> · <a href="https://github.com/imgerlax">github</a></p>
+    <p>обновлено в декабре 2026</p>
+  </footer>
+</body>
+</html>
